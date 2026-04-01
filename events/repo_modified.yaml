@@ -1,0 +1,36 @@
+identity:
+  name: "repo_modified"
+  author: "jacky"
+  label:
+    en_US: "Repository Modified"
+    zh_Hans: "仓库修改"
+    pt_BR: "Repositório Modificado"
+    ja_JP: "リポジトリ変更"
+
+description:
+  en_US: "Triggered when the repository is renamed or moved."
+  zh_Hans: "当仓库被重命名或移动时触发。"
+  pt_BR: "Disparado quando o repositório é renomeado ou movido."
+  ja_JP: "リポジトリが名前変更または移動されたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: repo:modified"
+    repository:
+      type: object
+      description: "Repository information"
+    old_repository:
+      type: object
+      description: "Previous repository information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/repo_modified.py

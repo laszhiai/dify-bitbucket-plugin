@@ -1,0 +1,39 @@
+identity:
+  name: "pullrequest_updated"
+  author: "jacky"
+  label:
+    en_US: "Pull Request Updated"
+    zh_Hans: "Pull Request 更新"
+    pt_BR: "Pull Request Atualizado"
+    ja_JP: "Pull Request更新"
+
+description:
+  en_US: "Triggered when the pull request source branch is updated, or when the description, title, or target branch is changed."
+  zh_Hans: "当Pull Request的源分支被更新时，或当描述、标题或目标分支被更改时触发。"
+  pt_BR: "Disparado quando o branch de origem do pull request é atualizado ou quando a descrição, título ou branch de destino é alterado."
+  ja_JP: "Pull Requestのソースブランチが更新されたとき、または説明、タイトル、またはターゲットブランチが変更されたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: pullrequest:updated"
+    pullrequest:
+      type: object
+      description: "Pull request information"
+    repository:
+      type: object
+      description: "Repository information"
+    changes:
+      type: object
+      description: "Changes information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/pullrequest_updated.py

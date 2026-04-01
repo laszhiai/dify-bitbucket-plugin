@@ -1,0 +1,39 @@
+identity:
+  name: "repo_commit_comment_deleted"
+  author: "jacky"
+  label:
+    en_US: "Repository Commit Comment Deleted"
+    zh_Hans: "仓库提交评论已删除"
+    pt_BR: "Comentário de Commit do Repositório Excluído"
+    ja_JP: "リポジトリコミットコメント削除"
+
+description:
+  en_US: "Triggered when a commit comment is deleted from the repository."
+  zh_Hans: "当仓库中的提交评论被删除时触发。"
+  pt_BR: "Disparado quando um comentário de commit é excluído do repositório."
+  ja_JP: "リポジトリからコミットコメントが削除されたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: repo:commit_comment_deleted"
+    repository:
+      type: object
+      description: "Repository information"
+    comment:
+      type: object
+      description: "Deleted comment information"
+    commit:
+      type: object
+      description: "Commit information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/repo_commit_comment_deleted.py

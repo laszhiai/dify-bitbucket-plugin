@@ -1,0 +1,39 @@
+identity:
+  name: "pullrequest_unapproved"
+  author: "jacky"
+  label:
+    en_US: "Pull Request Unapproved"
+    zh_Hans: "Pull Request 未批准"
+    pt_BR: "Pull Request Não Aprovado"
+    ja_JP: "Pull Request未承認"
+
+description:
+  en_US: "Triggered when the pull request is unapproved by a reviewer."
+  zh_Hans: "当Pull Request未被评审人批准时触发。"
+  pt_BR: "Disparado quando o pull request não é aprovado por um revisor."
+  ja_JP: "Pull Requestがレビュアーによって承認されなかったときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: pullrequest:unapproved"
+    pullrequest:
+      type: object
+      description: "Pull request information"
+    repository:
+      type: object
+      description: "Repository information"
+    approval:
+      type: object
+      description: "Unapproval information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/pullrequest_unapproved.py

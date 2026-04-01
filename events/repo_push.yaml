@@ -1,0 +1,36 @@
+identity:
+  name: "repo_push"
+  author: "jacky"
+  label:
+    en_US: "Repository Push"
+    zh_Hans: "仓库推送"
+    pt_BR: "Push do Repositório"
+    ja_JP: "リポジトリプッシュ"
+
+description:
+  en_US: "Triggered when code is pushed to the repository, or when branches or tags are created or deleted."
+  zh_Hans: "当代码被推送到仓库、创建或删除分支、以及创建或删除标签时触发。"
+  pt_BR: "Disparado quando o código é enviado para o repositório ou quando branches ou tags são criadas ou excluídas."
+  ja_JP: "コードがリポジトリにプッシュされたとき、またはブランチやタグが作成または削除されたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: repo:refs_changed (Bitbucket Server) or repo:push (Bitbucket Cloud)"
+    repository:
+      type: object
+      description: "Repository information"
+    changes:
+      type: object
+      description: "Changes information including commits, branches, and tags"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/repo_push.py

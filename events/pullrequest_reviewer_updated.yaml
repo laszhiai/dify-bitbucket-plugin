@@ -1,0 +1,39 @@
+identity:
+  name: "pullrequest_reviewer_updated"
+  author: "jacky"
+  label:
+    en_US: "Pull Request Reviewer Updated"
+    zh_Hans: "Pull Request 变更评审人"
+    pt_BR: "Revisor do Pull Request Atualizado"
+    ja_JP: "Pull Requestレビュアー更新"
+
+description:
+  en_US: "Triggered when reviewers are added or removed from the pull request."
+  zh_Hans: "当Pull Request的评审人被添加或删除时触发。"
+  pt_BR: "Disparado quando revisores são adicionados ou removidos do pull request."
+  ja_JP: "Pull Requestにレビュアーが追加または削除されたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: pullrequest:reviewer_updated"
+    pullrequest:
+      type: object
+      description: "Pull request information"
+    repository:
+      type: object
+      description: "Repository information"
+    reviewers:
+      type: object
+      description: "Reviewers information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/pullrequest_reviewer_updated.py

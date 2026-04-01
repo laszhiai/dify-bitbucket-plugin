@@ -1,0 +1,36 @@
+identity:
+  name: "repo_mirror_synchronized"
+  author: "jacky"
+  label:
+    en_US: "Repository Mirror Synchronized"
+    zh_Hans: "仓库镜像同步"
+    pt_BR: "Espelho do Repositório Sincronizado"
+    ja_JP: "リポジトリミラー同期"
+
+description:
+  en_US: "Triggered when the repository mirror synchronization is completed."
+  zh_Hans: "当仓库的镜像同步完成时触发。"
+  pt_BR: "Disparado quando a sincronização do espelho do repositório é concluída."
+  ja_JP: "リポジトリのミラー同期が完了したときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: repo:mirror_synchronized"
+    repository:
+      type: object
+      description: "Repository information"
+    mirror:
+      type: object
+      description: "Mirror information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/repo_mirror_synchronized.py

@@ -1,0 +1,39 @@
+identity:
+  name: "repo_commit_comment_updated"
+  author: "jacky"
+  label:
+    en_US: "Repository Commit Comment Updated"
+    zh_Hans: "仓库提交评论已编辑"
+    pt_BR: "Comentário de Commit do Repositório Atualizado"
+    ja_JP: "リポジトリコミットコメント更新"
+
+description:
+  en_US: "Triggered when a commit comment is edited in the repository."
+  zh_Hans: "当在仓库中编辑了提交评论时触发。"
+  pt_BR: "Disparado quando um comentário de commit é editado no repositório."
+  ja_JP: "リポジトリでコミットコメントが編集されたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: repo:commit_comment_updated"
+    repository:
+      type: object
+      description: "Repository information"
+    comment:
+      type: object
+      description: "Updated comment information"
+    commit:
+      type: object
+      description: "Commit information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/repo_commit_comment_updated.py

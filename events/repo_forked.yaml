@@ -1,0 +1,36 @@
+identity:
+  name: "repo_forked"
+  author: "jacky"
+  label:
+    en_US: "Repository Forked"
+    zh_Hans: "仓库Fork"
+    pt_BR: "Repositório Forkado"
+    ja_JP: "リポジトリフォーク"
+
+description:
+  en_US: "Triggered when the repository is forked."
+  zh_Hans: "当仓库被Fork时触发。"
+  pt_BR: "Disparado quando o repositório é forkado."
+  ja_JP: "リポジトリがフォークされたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: repo:forked"
+    repository:
+      type: object
+      description: "Forked repository information"
+    fork:
+      type: object
+      description: "Fork information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/repo_forked.py

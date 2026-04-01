@@ -1,0 +1,364 @@
+identity:
+  name: "finebitbucket"
+  author: "jacky"
+  label:
+    en_US: "FineBitbucket"
+    zh_Hans: "FineBitbucket"
+    pt_BR: "FineBitbucket"
+    ja_JP: "FineBitbucket"
+  description:
+    en_US: "fdl"
+    zh_Hans: "fdl"
+    pt_BR: "fdl"
+    ja_JP: "fdl"
+  icon: "icon.svg"
+
+
+subscription_schema:
+  - name: "webhook_secret"
+    type: "secret-input"
+    required: false
+    label:
+      en_US: "Webhook Secret"
+      zh_Hans: "Webhook 密钥"
+      pt_BR: "Segredo do Webhook"
+      ja_JP: "Webhookシークレット"
+    help:
+      en_US: "Optional shared secret used to validate inbound webhook signatures."
+      zh_Hans: "用于验证 Webhook 签名的可选共享密钥。"
+      pt_BR: "Segredo compartilhado opcional usado para validar assinaturas de webhook."
+      ja_JP: "受信Webhookの署名を検証するためのオプションの共有シークレットです。"
+
+subscription_constructor:
+  parameters:
+  - name: "bitbucket_url"
+    type: "string"
+    required: true
+    default: "https://code.fineres.com"
+    label:
+      en_US: "Bitbucket Server URL"
+      zh_Hans: "Bitbucket Server 地址"
+      pt_BR: "URL do Bitbucket Server"
+      ja_JP: "Bitbucket Server URL"
+    placeholder:
+      en_US: "https://code.fineres.com"
+      zh_Hans: "https://code.fineres.com"
+      pt_BR: "https://code.fineres.com"
+      ja_JP: "https://code.fineres.com"
+    help:
+      en_US: "The base URL of your Bitbucket Server instance."
+      zh_Hans: "Bitbucket Server 实例的基础地址。"
+      pt_BR: "A URL base da sua instância do Bitbucket Server."
+      ja_JP: "Bitbucket ServerインスタンスのベースURL。"
+  - name: "repository_type"
+    type: "select"
+    required: true
+    default: "project"
+    options:
+      - value: "project"
+        label:
+          en_US: "Project Repository"
+          zh_Hans: "项目仓库"
+          pt_BR: "Repositório de Projeto"
+          ja_JP: "プロジェクトリポジトリ"
+      - value: "user"
+        label:
+          en_US: "User Repository"
+          zh_Hans: "用户仓库"
+          pt_BR: "Repositório de Usuário"
+          ja_JP: "ユーザーリポジトリ"
+    label:
+      en_US: "Repository Type"
+      zh_Hans: "仓库类型"
+      pt_BR: "Tipo de Repositório"
+      ja_JP: "リポジトリタイプ"
+    help:
+      en_US: "Select whether this is a project repository or user repository."
+      zh_Hans: "选择是项目仓库还是用户仓库。"
+      pt_BR: "Selecione se é um repositório de projeto ou de usuário."
+      ja_JP: "プロジェクトリポジトリかユーザーリポジトリかを選択します。"
+  - name: "project_key"
+    type: "string"
+    required: false
+    default: "FDL"
+    label:
+      en_US: "Project Key"
+      zh_Hans: "项目标识"
+      pt_BR: "Chave do Projeto"
+      ja_JP: "プロジェクトキー"
+    placeholder:
+      en_US: "FDL"
+      zh_Hans: "FDL"
+      pt_BR: "FDL"
+      ja_JP: "FDL"
+    help:
+      en_US: "The project key (e.g., FDL). Required for project repositories."
+      zh_Hans: "项目标识（例如：FDL）。项目仓库必填。"
+      pt_BR: "A chave do projeto (ex: FDL). Necessário para repositórios de projeto."
+      ja_JP: "プロジェクトキー（例：FDL）。プロジェクトリポジトリに必要です。"
+  - name: "username"
+    type: "string"
+    required: false
+    default: ""
+    label:
+      en_US: "Username"
+      zh_Hans: "用户名"
+      pt_BR: "Nome de Usuário"
+      ja_JP: "ユーザー名"
+    placeholder:
+      en_US: "jacky.li"
+      zh_Hans: "jacky.li"
+      pt_BR: "jacky.li"
+      ja_JP: "jacky.li"
+    help:
+      en_US: "The username (e.g., jacky.li). Required for user repositories."
+      zh_Hans: "用户名（例如：jacky.li）。用户仓库必填。"
+      pt_BR: "O nome de usuário (ex: jacky.li). Necessário para repositórios de usuário."
+      ja_JP: "ユーザー名（例：jacky.li）。ユーザーリポジトリに必要です。"
+  - name: "repository_slug"
+    type: "string"
+    required: true
+    default: "react-grid-layout"
+    label:
+      en_US: "Repository Slug"
+      zh_Hans: "仓库标识"
+      pt_BR: "Slug do Repositório"
+      ja_JP: "リポジトリスラッグ"
+    placeholder:
+      en_US: "react-grid-layout"
+      zh_Hans: "react-grid-layout"
+      pt_BR: "react-grid-layout"
+      ja_JP: "react-grid-layout"
+    help:
+      en_US: "The repository slug (e.g., react-grid-layout)."
+      zh_Hans: "仓库标识（例如：react-grid-layout）。"
+      pt_BR: "O slug do repositório (ex: react-grid-layout)."
+      ja_JP: "リポジトリスラッグ（例：react-grid-layout）。"
+  - name: "events"
+    type: "checkbox"
+    multiple: true
+    required: true
+    default: ["repo_push"]
+    options:
+      # Repository Events
+      - value: "repo_push"
+        label:
+          en_US: "Repository Push"
+          zh_Hans: "仓库推送"
+          pt_BR: "Push do Repositório"
+          ja_JP: "リポジトリプッシュ"
+      - value: "repo_modified"
+        label:
+          en_US: "Repository Modified"
+          zh_Hans: "仓库修改"
+          pt_BR: "Repositório Modificado"
+          ja_JP: "リポジトリ変更"
+      - value: "repo_forked"
+        label:
+          en_US: "Repository Forked"
+          zh_Hans: "仓库Fork"
+          pt_BR: "Repositório Forkado"
+          ja_JP: "リポジトリフォーク"
+      - value: "repo_commit_comment_created"
+        label:
+          en_US: "Repository Commit Comment Created"
+          zh_Hans: "仓库提交评论已添加"
+          pt_BR: "Comentário de Commit do Repositório Criado"
+          ja_JP: "リポジトリコミットコメント作成"
+      - value: "repo_commit_comment_updated"
+        label:
+          en_US: "Repository Commit Comment Updated"
+          zh_Hans: "仓库提交评论已编辑"
+          pt_BR: "Comentário de Commit do Repositório Atualizado"
+          ja_JP: "リポジトリコミットコメント更新"
+      - value: "repo_commit_comment_deleted"
+        label:
+          en_US: "Repository Commit Comment Deleted"
+          zh_Hans: "仓库提交评论已删除"
+          pt_BR: "Comentário de Commit do Repositório Excluído"
+          ja_JP: "リポジトリコミットコメント削除"
+      - value: "repo_mirror_synchronized"
+        label:
+          en_US: "Repository Mirror Synchronized"
+          zh_Hans: "仓库镜像同步"
+          pt_BR: "Espelho do Repositório Sincronizado"
+          ja_JP: "リポジトリミラー同期"
+      # Pull Request Events
+      - value: "pullrequest_created"
+        label:
+          en_US: "Pull Request Created"
+          zh_Hans: "Pull Request 打开"
+          pt_BR: "Pull Request Criado"
+          ja_JP: "Pull Request作成"
+      - value: "pullrequest_updated"
+        label:
+          en_US: "Pull Request Updated"
+          zh_Hans: "Pull Request 更新"
+          pt_BR: "Pull Request Atualizado"
+          ja_JP: "Pull Request更新"
+      - value: "pullrequest_reviewer_updated"
+        label:
+          en_US: "Pull Request Reviewer Updated"
+          zh_Hans: "Pull Request 变更评审人"
+          pt_BR: "Revisor do Pull Request Atualizado"
+          ja_JP: "Pull Requestレビュアー更新"
+      - value: "pullrequest_approved"
+        label:
+          en_US: "Pull Request Approved"
+          zh_Hans: "Pull Request 批准"
+          pt_BR: "Pull Request Aprovado"
+          ja_JP: "Pull Request承認"
+      - value: "pullrequest_unapproved"
+        label:
+          en_US: "Pull Request Unapproved"
+          zh_Hans: "Pull Request 未批准"
+          pt_BR: "Pull Request Não Aprovado"
+          ja_JP: "Pull Request未承認"
+      - value: "pullrequest_needs_work"
+        label:
+          en_US: "Pull Request Needs Work"
+          zh_Hans: "Pull Request 需要工作"
+          pt_BR: "Pull Request Precisa de Trabalho"
+          ja_JP: "Pull Request作業必要"
+      - value: "pullrequest_fulfilled"
+        label:
+          en_US: "Pull Request Merged"
+          zh_Hans: "Pull Request 合并"
+          pt_BR: "Pull Request Mesclado"
+          ja_JP: "Pull Requestマージ"
+      - value: "pullrequest_rejected"
+        label:
+          en_US: "Pull Request Declined"
+          zh_Hans: "Pull Request 拒绝"
+          pt_BR: "Pull Request Recusado"
+          ja_JP: "Pull Request拒否"
+      - value: "pullrequest_deleted"
+        label:
+          en_US: "Pull Request Deleted"
+          zh_Hans: "Pull Request 删除"
+          pt_BR: "Pull Request Excluído"
+          ja_JP: "Pull Request削除"
+      - value: "pullrequest_comment_created"
+        label:
+          en_US: "Pull Request Comment Created"
+          zh_Hans: "Pull Request 评论已添加"
+          pt_BR: "Comentário do Pull Request Criado"
+          ja_JP: "Pull Requestコメント作成"
+      - value: "pullrequest_comment_updated"
+        label:
+          en_US: "Pull Request Comment Updated"
+          zh_Hans: "Pull Request 评论已编辑"
+          pt_BR: "Comentário do Pull Request Atualizado"
+          ja_JP: "Pull Requestコメント更新"
+      - value: "pullrequest_comment_deleted"
+        label:
+          en_US: "Pull Request Comment Deleted"
+          zh_Hans: "Pull Request 评论已删除"
+          pt_BR: "Comentário do Pull Request Excluído"
+          ja_JP: "Pull Requestコメント削除"
+    label:
+      en_US: "Events to Subscribe"
+      zh_Hans: "订阅的事件"
+      pt_BR: "Eventos para inscrever"
+      ja_JP: "購読するイベント"
+    help:
+      en_US: "Select which trigger events should be delivered to this subscription."
+      zh_Hans: "选择哪些触发事件应该推送到这个订阅。"
+      pt_BR: "Selecione quais eventos de gatilho devem ser entregues para esta inscrição."
+      ja_JP: "このサブスクリプションに配信するトリガーイベントを選択します。"
+
+  credentials_schema:
+    api_key:
+      type: "secret-input"
+      required: true
+      label:
+        en_US: "API Credentials"
+        zh_Hans: "API 凭证"
+        pt_BR: "Credenciais de API"
+        ja_JP: "API認証情報"
+      placeholder:
+        en_US: "username:password or username:token"
+        zh_Hans: "用户名:密码 或 用户名:令牌"
+        pt_BR: "usuário:senha ou usuário:token"
+        ja_JP: "ユーザー名:パスワード または ユーザー名:トークン"
+      help:
+        en_US: "Bitbucket Server credentials in format 'username:password' or 'username:token'. Required for creating webhooks."
+        zh_Hans: "Bitbucket Server 凭证，格式为 '用户名:密码' 或 '用户名:令牌'。创建 webhook 时需要。"
+        pt_BR: "Credenciais do Bitbucket Server no formato 'usuário:senha' ou 'usuário:token'. Necessário para criar webhooks."
+        ja_JP: "Bitbucket Serverの認証情報。形式は 'ユーザー名:パスワード' または 'ユーザー名:トークン'。webhookの作成に必要です。"
+#########################################################################################
+# If you want to support OAuth, you can uncomment the following code.
+#########################################################################################
+  # oauth_schema:
+  #   client_schema:
+  #   - name: "client_id"
+  #     type: "secret-input"
+  #     required: true
+  #     label:
+  #       en_US: "Client ID"
+  #       zh_Hans: "Client ID"
+  #       ja_JP: "クライアントID"
+  #     placeholder:
+  #       en_US: "Enter the OAuth Client ID"
+  #       zh_Hans: "请输入 OAuth Client ID"
+  #       ja_JP: "OAuth クライアントIDを入力してください"
+  #     help:
+  #       en_US: "The OAuth Client ID."
+  #       zh_Hans: "在第三方获取 Client ID。"
+  #       ja_JP: "OAuth で取得したクライアントID。"
+  #   - name: "client_secret"
+  #     type: "secret-input"
+  #     required: true
+  #     label:
+  #       en_US: "Client Secret"
+  #       zh_Hans: "Client Secret"
+  #       ja_JP: "クライアントシークレット"
+  #     placeholder:
+  #       en_US: "Enter the OAuth Client Secret"
+  #       zh_Hans: "请输入 OAuth Client Secret"
+  #       ja_JP: "OAuth クライアントシークレットを入力してください"
+  #     help:
+  #       en_US: "The OAuth Client Secret generated together with the Client ID."
+  #       zh_Hans: "与 Client ID 一同生成的 OAuth Client Secret。"
+  #       ja_JP: "クライアントIDと併せて発行された OAuth クライアントシークレット。"
+  #   credentials_schema:
+  #   - name: "access_token"
+  #     type: "secret-input"
+  #     label:
+  #       en_US: "Access Token"
+  #       zh_Hans: "访问令牌"
+  #       ja_JP: "アクセストークン"
+  #   - name: "refresh_token"
+  #     type: "secret-input"
+  #     label:
+  #       en_US: "Refresh Token"
+  #       zh_Hans: "刷新令牌"
+  #       ja_JP: "リフレッシュトークン"
+
+
+events:
+  # Repository Events
+  - events/repo_push.yaml
+  - events/repo_modified.yaml
+  - events/repo_forked.yaml
+  - events/repo_commit_comment_created.yaml
+  - events/repo_commit_comment_updated.yaml
+  - events/repo_commit_comment_deleted.yaml
+  - events/repo_mirror_synchronized.yaml
+  # Pull Request Events
+  - events/pullrequest_created.yaml
+  - events/pullrequest_updated.yaml
+  - events/pullrequest_reviewer_updated.yaml
+  - events/pullrequest_approved.yaml
+  - events/pullrequest_unapproved.yaml
+  - events/pullrequest_needs_work.yaml
+  - events/pullrequest_fulfilled.yaml
+  - events/pullrequest_rejected.yaml
+  - events/pullrequest_deleted.yaml
+  - events/pullrequest_comment_created.yaml
+  - events/pullrequest_comment_updated.yaml
+  - events/pullrequest_comment_deleted.yaml
+
+extra:
+  python:
+    source: provider/bitbucket.py

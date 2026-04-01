@@ -1,0 +1,36 @@
+identity:
+  name: "pullrequest_deleted"
+  author: "jacky"
+  label:
+    en_US: "Pull Request Deleted"
+    zh_Hans: "Pull Request 删除"
+    pt_BR: "Pull Request Excluído"
+    ja_JP: "Pull Request削除"
+
+description:
+  en_US: "Triggered when the pull request is deleted."
+  zh_Hans: "当Pull Request被删除时触发。"
+  pt_BR: "Disparado quando o pull request é excluído."
+  ja_JP: "Pull Requestが削除されたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: pullrequest:deleted"
+    pullrequest:
+      type: object
+      description: "Pull request information"
+    repository:
+      type: object
+      description: "Repository information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/pullrequest_deleted.py

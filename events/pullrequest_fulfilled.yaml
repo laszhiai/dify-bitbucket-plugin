@@ -1,0 +1,39 @@
+identity:
+  name: "pullrequest_fulfilled"
+  author: "jacky"
+  label:
+    en_US: "Pull Request Merged"
+    zh_Hans: "Pull Request 合并"
+    pt_BR: "Pull Request Mesclado"
+    ja_JP: "Pull Requestマージ"
+
+description:
+  en_US: "Triggered when the pull request is merged."
+  zh_Hans: "当Pull Request被合并时触发。"
+  pt_BR: "Disparado quando o pull request é mesclado."
+  ja_JP: "Pull Requestがマージされたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: pullrequest:fulfilled"
+    pullrequest:
+      type: object
+      description: "Pull request information"
+    repository:
+      type: object
+      description: "Repository information"
+    merge_commit:
+      type: object
+      description: "Merge commit information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/pullrequest_fulfilled.py

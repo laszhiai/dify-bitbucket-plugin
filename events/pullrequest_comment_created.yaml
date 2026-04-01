@@ -1,0 +1,39 @@
+identity:
+  name: "pullrequest_comment_created"
+  author: "jacky"
+  label:
+    en_US: "Pull Request Comment Created"
+    zh_Hans: "Pull Request 评论已添加"
+    pt_BR: "Comentário do Pull Request Criado"
+    ja_JP: "Pull Requestコメント作成"
+
+description:
+  en_US: "Triggered when a comment is added to the pull request."
+  zh_Hans: "当Pull Request添加了评论时触发。"
+  pt_BR: "Disparado quando um comentário é adicionado ao pull request."
+  ja_JP: "Pull Requestにコメントが追加されたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: pullrequest:comment_created"
+    pullrequest:
+      type: object
+      description: "Pull request information"
+    repository:
+      type: object
+      description: "Repository information"
+    comment:
+      type: object
+      description: "Comment information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/pullrequest_comment_created.py

@@ -1,0 +1,39 @@
+identity:
+  name: "pullrequest_comment_updated"
+  author: "jacky"
+  label:
+    en_US: "Pull Request Comment Updated"
+    zh_Hans: "Pull Request 评论已编辑"
+    pt_BR: "Comentário do Pull Request Atualizado"
+    ja_JP: "Pull Requestコメント更新"
+
+description:
+  en_US: "Triggered when a pull request comment is edited."
+  zh_Hans: "当Pull Request评论被编辑时触发。"
+  pt_BR: "Disparado quando um comentário do pull request é editado."
+  ja_JP: "Pull Requestコメントが編集されたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: pullrequest:comment_updated"
+    pullrequest:
+      type: object
+      description: "Pull request information"
+    repository:
+      type: object
+      description: "Repository information"
+    comment:
+      type: object
+      description: "Updated comment information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/pullrequest_comment_updated.py

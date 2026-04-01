@@ -1,0 +1,23 @@
+from collections.abc import Mapping
+from typing import Any
+
+from werkzeug import Request
+
+from dify_plugin.entities.trigger import Variables
+from dify_plugin.interfaces.trigger import Event
+
+
+class RepoPushEvent(Event):
+    """Handle repository push events."""
+
+    def _on_event(self, request: Request, parameters: Mapping[str, Any], payload: Mapping[str, Any]) -> Variables:
+        payload = request.get_json(silent=True) or {}
+        
+        return Variables(
+            variables={
+                "event_type": payload.get("eventKey", ""),
+                "repository": payload.get("repository", {}),
+                "changes": payload.get("changes", {}),
+                "raw_event": payload,
+            }
+        )

@@ -1,0 +1,39 @@
+identity:
+  name: "pullrequest_needs_work"
+  author: "jacky"
+  label:
+    en_US: "Pull Request Needs Work"
+    zh_Hans: "Pull Request 需要工作"
+    pt_BR: "Pull Request Precisa de Trabalho"
+    ja_JP: "Pull Request作業必要"
+
+description:
+  en_US: "Triggered when a reviewer marks the pull request as needing work."
+  zh_Hans: "当评审人将Pull Request标记为需要工作时触发。"
+  pt_BR: "Disparado quando um revisor marca o pull request como precisando de trabalho."
+  ja_JP: "レビュアーがPull Requestを作業が必要としてマークしたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: pullrequest:needs_work"
+    pullrequest:
+      type: object
+      description: "Pull request information"
+    repository:
+      type: object
+      description: "Repository information"
+    review:
+      type: object
+      description: "Review information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/pullrequest_needs_work.py

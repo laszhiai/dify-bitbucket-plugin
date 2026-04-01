@@ -1,0 +1,39 @@
+identity:
+  name: "repo_commit_comment_created"
+  author: "jacky"
+  label:
+    en_US: "Repository Commit Comment Created"
+    zh_Hans: "仓库提交评论已添加"
+    pt_BR: "Comentário de Commit do Repositório Criado"
+    ja_JP: "リポジトリコミットコメント作成"
+
+description:
+  en_US: "Triggered when a commit comment is added to the repository."
+  zh_Hans: "当在仓库中添加了提交评论时触发。"
+  pt_BR: "Disparado quando um comentário de commit é adicionado ao repositório."
+  ja_JP: "リポジトリにコミットコメントが追加されたときにトリガーされます。"
+
+parameters: []
+
+output_schema:
+  type: object
+  properties:
+    event_type:
+      type: string
+      description: "Event type: repo:commit_comment_created"
+    repository:
+      type: object
+      description: "Repository information"
+    comment:
+      type: object
+      description: "Comment information"
+    commit:
+      type: object
+      description: "Commit information"
+    raw_event:
+      type: object
+      description: "Original payload returned by Bitbucket"
+
+extra:
+  python:
+    source: events/repo_commit_comment_created.py
